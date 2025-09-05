@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      - APP_ENV=production
+      - APP_URL=https://yourdomain.com
+    volumes:
+      - ./database:/var/www/html/database
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - saas-network
+
+  db:
+    image: sqlite3:latest
+    volumes:
+      - ./database:/database
+    command: sh -c "mkdir -p /database && touch /database/app.db && chmod 777 /database/app.db"
+    networks:
+      - saas-network
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/ssl/certs
+    depends_on:
+      - app
+    restart: unless-stopped
+    networks:
+      - saas-network
+
+networks:
+  saas-network:
+    driver: bridge

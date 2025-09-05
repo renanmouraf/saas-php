@@ -1,0 +1,37 @@
+RewriteEngine On
+
+# Handle Angular and React Router
+RewriteBase /
+
+# Redirect Trailing Slashes If Not A Folder...
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [R=301,L]
+
+# Handle Front Controller...
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+
+# Security: Don't allow access to hidden files
+RewriteRule ^\. - [F,L]
+
+# Security: Don't allow access to backup files
+RewriteRule \.(bak|backup|old|orig|original|tmp|temp)$ - [F,L]
+
+# Cache static assets
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$">
+    ExpiresActive On
+    ExpiresDefault "access plus 1 year"
+</FilesMatch>
+
+# Allow access to index.php for routing
+# Note: This is handled by the front controller pattern above
+
+# Block common exploit attempts
+RewriteCond %{QUERY_STRING} (\|%3E) [NC,OR]
+RewriteCond %{QUERY_STRING} (javascript:)[NC,OR]
+RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+RewriteCond %{QUERY_STRING} (\\|\.\./|`|='|='|\|%27) [NC,OR]
+RewriteCond %{QUERY_STRING} (&|\?|%26|%3F)(host|ftp|ldap|dict|mysql|mysqli|pgsql|sqlite|odbc) [NC]
+RewriteRule ^(.*)$ - [F,L]

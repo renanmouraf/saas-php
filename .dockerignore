@@ -1,0 +1,53 @@
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+DEVELOP.md
+DEPLOY.md
+docs/
+
+# Docker files
+docker-compose*.yml
+Dockerfile*
+.dockerignore
+
+# Node modules (will be installed in container)
+node_modules/
+
+# Development files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Environment files
+.env*
+
+# Database (will be created in container)
+database/*.db
+database/*.sqlite*
+
+# Uploads
+uploads/
+
+# Build artifacts
+dist/
+build/
+
+# Testing
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Composer cache
+vendor/

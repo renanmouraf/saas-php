@@ -1,0 +1,30 @@
+version: '2'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dev
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - APP_ENV=development
+      - APP_URL=http://localhost:8080
+      - DB_PATH=/var/www/html/database/app.db
+    networks:
+      - saas-network
+
+  # Optional: MailHog for email testing in development
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    networks:
+      - saas-network
+
+networks:
+  saas-network:
+    driver: bridge
